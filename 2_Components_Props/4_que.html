@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Login Page</title>
+  </head>
+  <body>
+    <!-- 1. Mount Point -->
+    <div class="js-container"></div>
+
+    <!-- 2. React & Babel Dependencies -->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <!-- 3. React Application Script -->
+    <script type="text/babel">
+      // Child Component
+      function ChildComponent(props) {
+        return (
+          <div>
+            <p>Hello, welcome to my website!</p>
+            <input placeholder = "Email"></input>
+            <div>
+            <input placeholder = "Password"></input>
+            </div> 
+            <div>
+            <button>Login</button>
+            <button>Sign Up</button>   
+            </div>
+          </div>
+        );
+      }
+      function LoginForm(props) {
+        return (
+             <div>
+            <p>{props.name}</p>
+            <input placeholder = {props.string1}></input>
+            <div>
+            <input placeholder = {props.string2}></input>
+            </div> 
+            <div>
+            <button>{props.button1}</button>
+            <button>{props.button2}</button>   
+            </div>
+          </div>    
+        );
+
+      }
+
+      // Root App Component
+      function App() {
+        return (
+          <>
+
+            {/*<ChildComponent />*/}
+            <LoginForm name = "Hello this is the first form." button1 = "Login" string1 = "Email" button2 = "SignUp" string2 = "Password"/>
+            <LoginForm name = "Hello this is the second form." button1 = "Login" string1 = "Email" button2 = "SignUp" string2 = "Password"/>
+            <LoginForm name = "Hello this is the third form." button1 = "Login" string1 = "Email" button2 = "SignUp" string2 = "Password"/>
+          </>
+        );
+      }
+
+      // 4. Render to DOM
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

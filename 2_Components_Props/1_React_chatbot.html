@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <title>ChatBot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function ChatInput() {
+        return (
+          <>
+            <input placeholder="Send a message to the ChatBot" size="30" />
+            <button>Send</button>
+          </>
+        );
+      }
+
+      function ChatMessage(props /*we can also use {message, sender} here directly instead of {message, sender} = props; to make it even more shorter, and it's used in many react documentations */) {
+        const message = props.message; // we can also use const {message} = props; - this is a destructure shortcut
+        const sender = props.sender; // same here we can use const {message, sender} = props;
+        if (sender === "robot") {
+          return (
+            <div>
+              <img src="6008363.png" width="50" />
+              {message}
+            </div>
+          );
+        } else {
+          return (
+            <div>
+              {message} {/* Dynamically using the prop */}
+              <img src="images.jpg" width="50" />
+            </div>
+          );
+        }
+      }
+
+      const app = (
+        <>
+          <ChatInput />
+          <ChatMessage message="Hello ChatBot" sender="user" />
+          <ChatMessage message="Hello! How can I help you?" sender="robot" />
+          <ChatMessage message="Can you get me today's date?" sender="user" />
+          <ChatMessage message="Today is July 28" sender="robot" />
+        </>
+      );
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(app);
+    </script>
+  </body>
+</html>

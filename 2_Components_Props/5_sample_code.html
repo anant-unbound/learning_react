@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Skeleton</title>
+  </head>
+  <body>
+    <!-- 1. Mount Point -->
+    <div class="js-container"></div>
+
+    <!-- 2. React & Babel Dependencies -->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <!-- 3. React Application Script -->
+    <script type="text/babel">
+      // Child Component
+      function ChildComponent() {
+        return (
+          <>
+            {/* Child content goes here */}
+          </>
+        );
+      }
+
+      // Root App Component
+      function App() {
+        return (
+          <>
+            <ChildComponent />
+          </>
+        );
+      }
+
+      // 4. Render to DOM
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
