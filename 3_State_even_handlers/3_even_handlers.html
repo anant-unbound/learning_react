@@ -50,8 +50,20 @@
             id: "id4",
           },
         ];
+        function sendMessage(){
+          // console.log("Send Message") - will give the output in the console when used with evenhandler onClick
+          // let's add something to the chatmessage function
+          chatMessage.push({
+            message: "test",
+            sender : "user",
+            id : crypto.randomUUID()
+          })
+          console.log(chatMessage)
+        }
         return (
+
           <>
+            <button onClick={sendMessage}>Send Message</button>
             {chatMessage.map((chatMessage) => {
               return (
                 <ChatMessage
