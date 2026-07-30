@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Exercises</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 20px;
+      }
+
+      .welcome-heading {
+        font-size: 24px;
+        font-weight: normal;
+        margin-top: 0;
+        margin-bottom: 20px;
+      }
+
+      .form-input {
+        display: block;
+        width: 250px;
+        padding: 10px;
+        border: 1px solid #767676;
+        border-radius: 6px;
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+
+      .btn {
+        background-color: rgb(0, 123, 255);
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        margin-right: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      function App() {
+        return (
+          <div>
+            <h1 className="welcome-heading">Hello, welcome to my website</h1>
+            
+            <input 
+              type="text" 
+              placeholder="Email" 
+              className="form-input" 
+            />
+            <input 
+              type="password" 
+              placeholder="Password" 
+              className="form-input" 
+            />
+
+            <div>
+              <button className="btn">Login</button>
+              <button className="btn">Sign up</button>
+            </div>
+          </div>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

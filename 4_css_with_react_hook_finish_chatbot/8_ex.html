@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Exercises</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <!-- DayJS External Library -->
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script type="text/babel">
+      function App() {
+        // 1. Initialize state with the formatted current time string
+        const [time, setTime] = React.useState(() => dayjs().format('HH:mm:ss'));
+
+        // 2. Set up interval inside useEffect to run ONCE when mounted
+        React.useEffect(() => {
+          const intervalId = setInterval(() => {
+            setTime(dayjs().format('HH:mm:ss'));
+          }, 1000);
+
+          // Cleanup interval on component unmount
+          return () => clearInterval(intervalId);
+        }, []); // Empty dependency array ensures it only runs once
+
+        return (
+          <div>
+            Current time: {time}
+          </div>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

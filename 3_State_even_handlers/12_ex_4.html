@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Exercises</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      // Counter now receives 'count' and 'onClick' via props
+      function Counter({ count, onClick }) {
+        return (
+          <button onClick={onClick}>
+            Clicked {count} {count === 1 ? 'time' : 'times'}
+          </button>
+        );
+      }
+
+      // State is lifted up to App so it can be shared
+      function App() {
+        const [count, setCount] = React.useState(0);
+
+        const handleClick = () => {
+          setCount(count + 1);
+        };
+
+        return (
+          <div>
+            <Counter count={count} onClick={handleClick} />
+            <Counter count={count} onClick={handleClick} />
+          </div>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

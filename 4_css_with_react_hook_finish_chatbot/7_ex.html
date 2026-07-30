@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Exercises</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 20px;
+      }
+
+      .password-container {
+        display: flex;
+        align-items: center;
+      }
+
+      .password-input {
+        padding: 10px;
+        border: 1px solid #767676;
+        border-radius: 6px;
+        font-size: 14px;
+        width: 200px;
+        margin-right: 8px;
+      }
+
+      .toggle-btn {
+        padding: 8px 12px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      function App() {
+        const [showPassword, setShowPassword] = React.useState(false);
+
+        return (
+          <div className="password-container">
+            <input 
+              type={showPassword ? 'text' : 'password'} 
+              placeholder="Password" 
+              className="password-input" 
+            />
+            <button 
+              className="toggle-btn"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? 'Hide' : 'Show'}
+            </button>
+          </div>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
